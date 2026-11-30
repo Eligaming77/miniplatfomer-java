@@ -1,0 +1,5 @@
+git status                      # was hat sich geändert?
+git diff                        # Änderungen ansehen
+git add -A                      # alles vormerken
+git commit -m "Deine Nachricht"
+git push origin main
