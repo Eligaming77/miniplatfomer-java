@@ -1,0 +1,24 @@
+# Kompilierte Java-Dateien und Archive
+*.class
+*.jar
+*.war
+*.ear
+bin/
+build/
+out/
+target/
+
+# VS Code (verhindert kaputte Pfade zwischen verschiedenen Rechnern)
+.vscode/
+.classpath
+.project
+.settings/
+
+# macOS und Windows Systemdateien
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Log-Dateien
+*.log
+hs_err_pid*
