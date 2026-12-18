@@ -35,3 +35,40 @@
             Draw.syncToFrameRate();  // Zeigt das fertige Bild an und wartet kurz
         }
     }
+
+    public static void spielerbewegen() {
+        // Schwerkraft anwenden
+        if (!aufBoden) {
+            spielerY += fallGeschwindigkeit;
+            fallGeschwindigkeit += 1; // Beschleunigung durch Schwerkraft
+        } else {
+            fallGeschwindigkeit = 0; // Reset der Fallgeschwindigkeit, wenn auf Boden
+        }
+
+        // Kollision mit Wänden prüfen
+        if (kollisionMitWand(spielerX, spielerY)) {
+            // Spieler zurücksetzen oder anpassen, um Kollision zu vermeiden
+            spielerY -= fallGeschwindigkeit; // Beispiel: Spieler nach oben bewegen
+            aufBoden = true; // Spieler steht auf dem Boden
+        } else {
+            aufBoden = false; // Spieler ist in der Luft
+        }
+
+    }
+
+    public static void eingabenVerarbeiten() {
+        // Beispielhafte Eingaben-Verarbeitung
+        if (Draw.isKeyDown(Draw.KEY_LEFT)) {
+            spielerX -= 5; // Spieler nach links bewegen
+            spielerSchautLinks = true;
+        }
+        if (Draw.isKeyDown(Draw.KEY_RIGHT)) {
+            spielerX += 5; // Spieler nach rechts bewegen
+            spielerSchautLinks = false;
+        }
+        if (Draw.isKeyDown(Draw.KEY_UP) && aufBoden) {
+            fallGeschwindigkeit = -15; // Spieler springt
+            aufBoden = false;
+        }
+    
+}
