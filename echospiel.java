@@ -36,27 +36,30 @@
         }
     }
 
-    public static void spielerbewegen() {
-        // Schwerkraft anwenden
-        if (!aufBoden) {
-            spielerY += fallGeschwindigkeit;
-            fallGeschwindigkeit += 1; // Beschleunigung durch Schwerkraft
-        } else {
-            fallGeschwindigkeit = 0; // Reset der Fallgeschwindigkeit, wenn auf Boden
-        }
-
-        // Kollision mit Wänden prüfen
+    public static void spielerBewegen() {
+        // 1. X-BEWEGUNG (Links / Rechts)
+        spielerX += bewegungX;
         if (kollisionMitWand(spielerX, spielerY)) {
-            // Spieler zurücksetzen oder anpassen, um Kollision zu vermeiden
-            spielerY -= fallGeschwindigkeit; // Beispiel: Spieler nach oben bewegen
-            aufBoden = true; // Spieler steht auf dem Boden
-        } else {
-            aufBoden = false; // Spieler ist in der Luft
+            spielerX -= bewegungX; // Zurücksetzen, wenn seitlich eine Wand im Weg ist
         }
 
+        // 2. Y-BEWEGUNG (Schwerkraft & Springen)
+        aufBoden = false;
+        fallGeschwindigkeit += 1; // Schwerkraft wirkt immer, erst danach bewegen
+        spielerY += fallGeschwindigkeit;
+
+        if (kollisionMitWand(spielerX, spielerY)) {
+            spielerY -= fallGeschwindigkeit; // Exakt um den gegangenen Schritt zurück
+
+            if (fallGeschwindigkeit > 0) {
+                aufBoden = true; // Nach unten gefallen, also Boden getroffen
+            }
+            fallGeschwindigkeit = 0; // Fall oder Sprung an der Decke stoppen
+        }
     }
 
     public static void eingabenVerarbeiten() {
+        bewegungX = 0; // Reset der horizontalen Bewegung
         // Beispielhafte Eingaben-Verarbeitung
         if (Draw.isKeyDown(Draw.KEY_LEFT)) {
             spielerX -= 5; // Spieler nach links bewegen
@@ -70,5 +73,5 @@
             fallGeschwindigkeit = -15; // Spieler springt
             aufBoden = false;
         }
-    
-}
+
+    }
